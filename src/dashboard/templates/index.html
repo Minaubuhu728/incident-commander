@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% set active = "dashboard" %}
+{% block title %}Dashboard - Incident Commander{% endblock %}
+
+{% block content %}
+<div class="card-header" style="margin-bottom: 32px;">
+    <div>
+        <h2 style="font-size: 24px; font-weight: 700;">Dashboard</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Real-time incident monitoring</p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <select style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary); padding: 8px 16px; border-radius: var(--radius);">
+            <option>Last 24 hours</option>
+            <option>Last 7 days</option>
+            <option>Last 30 days</option>
+        </select>
+        <button style="background: var(--accent-primary); color: #000; border: none; padding: 8px 20px; border-radius: var(--radius); font-weight: 600; cursor: pointer;">
+            + New Incident
+        </button>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">24</div>
+        <div class="stat-label">Active Incidents</div>
+        <div class="stat-change negative">↑ 3 from yesterday</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">18m</div>
+        <div class="stat-label">Avg MTTR</div>
+        <div class="stat-change positive">↓ 4m improvement</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">847</div>
+        <div class="stat-label">Incidents Today</div>
+        <div class="stat-change positive">92% auto-resolved</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">9.2M</div>
+        <div class="stat-label">Tokens Used Today</div>
+        <div class="stat-change">MiMo API</div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Active Incidents</div>
+            <span style="color: var(--text-muted); font-size: 13px;">24 total</span>
+        </div>
+        <table class="incident-table">
+            <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Duration</th>
+                    <th>Source</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="severity severity-P0">P0</span></td>
+                    <td style="font-weight: 500;">Database cluster primary node failure</td>
+                    <td><span class="status status-active"><span class="status-dot"></span> Investigating</span></td>
+                    <td style="font-family: var(--font-mono); color: var(--danger);">12m</td>
+                    <td style="color: var(--text-muted);">PagerDuty</td>
+                </tr>
+                <tr>
+                    <td><span class="severity severity-P1">P1</span></td>
+                    <td style="font-weight: 500;">API gateway 5xx rate spike (12%)</td>
+                    <td><span class="status status-active"><span class="status-dot"></span> Remediation</span></td>
+                    <td style="font-family: var(--font-mono); color: var(--warning);">8m</td>
+                    <td style="color: var(--text-muted);">Datadog</td>
+                </tr>
+                <tr>
+                    <td><span class="severity severity-P1">P1</span></td>
+                    <td style="font-weight: 500;">Payment service timeout increase</td>
+                    <td><span class="status status-active"><span class="status-dot"></span> Triaging</span></td>
+                    <td style="font-family: var(--font-mono);">5m</td>
+                    <td style="color: var(--text-muted);">Grafana</td>
+                </tr>
+                <tr>
+                    <td><span class="severity severity-P2">P2</span></td>
+                    <td style="font-weight: 500;">CDN cache invalidation delay</td>
+                    <td><span class="status status-active"><span class="status-dot"></span> Detecting</span></td>
+                    <td style="font-family: var(--font-mono);">2m</td>
+                    <td style="color: var(--text-muted);">Slack</td>
+                </tr>
+                <tr>
+                    <td><span class="severity severity-P2">P2</span></td>
+                    <td style="font-weight: 500;">Worker queue backlog exceeding threshold</td>
+                    <td><span class="status status-active"><span class="status-dot"></span> PostMortem</span></td>
+                    <td style="font-family: var(--font-mono);">22m</td>
+                    <td style="color: var(--text-muted);">Manual</td>
+                </tr>
+                <tr>
+                    <td><span class="severity severity-P3">P3</span></td>
+                    <td style="font-weight: 500;">Search indexing delayed by 5 minutes</td>
+                    <td><span class="status status-resolved"><span class="status-dot"></span> Resolved</span></td>
+                    <td style="font-family: var(--font-mono); color: var(--success);">15m</td>
+                    <td style="color: var(--text-muted);">Datadog</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="card">
+            <div class="card-title" style="margin-bottom: 16px;">Severity Distribution</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <span class="severity severity-P0">P0 Critical</span>
+                        <span style="font-family: var(--font-mono);">3</span>
+                    </div>
+                    <div style="height: 8px; background: var(--bg-primary); border-radius: 4px;">
+                        <div style="width: 12%; height: 100%; background: var(--p0); border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <span class="severity severity-P1">P1 High</span>
+                        <span style="font-family: var(--font-mono);">7</span>
+                    </div>
+                    <div style="height: 8px; background: var(--bg-primary); border-radius: 4px;">
+                        <div style="width: 29%; height: 100%; background: var(--p1); border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <span class="severity severity-P2">P2 Medium</span>
+                        <span style="font-family: var(--font-mono);">9</span>
+                    </div>
+                    <div style="height: 8px; background: var(--bg-primary); border-radius: 4px;">
+                        <div style="width: 37%; height: 100%; background: var(--p2); border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <span class="severity severity-P3">P3 Low</span>
+                        <span style="font-family: var(--font-mono);">4</span>
+                    </div>
+                    <div style="height: 8px; background: var(--bg-primary); border-radius: 4px;">
+                        <div style="width: 16%; height: 100%; background: var(--p3); border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <span class="severity severity-P4">P4 Info</span>
+                        <span style="font-family: var(--font-mono);">1</span>
+                    </div>
+                    <div style="height: 8px; background: var(--bg-primary); border-radius: 4px;">
+                        <div style="width: 4%; height: 100%; background: var(--p4); border-radius: 4px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title" style="margin-bottom: 16px;">Agent Status</div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>🔍 Detect Agent</span>
+                    <span style="color: var(--success); font-size: 12px;">● Online</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>🎯 Triage Agent</span>
+                    <span style="color: var(--success); font-size: 12px;">● Online</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>🔬 Investigate Agent</span>
+                    <span style="color: var(--success); font-size: 12px;">● Online</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>🔧 Remediate Agent</span>
+                    <span style="color: var(--success); font-size: 12px;">● Online</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>📝 PostMortem Agent</span>
+                    <span style="color: var(--success); font-size: 12px;">● Online</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

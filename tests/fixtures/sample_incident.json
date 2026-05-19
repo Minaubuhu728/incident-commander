@@ -1,0 +1,15 @@
+{
+    "id": 1024,
+    "title": "Database cluster primary node failure",
+    "description": "Primary database node unresponsive, all dependent services failing",
+    "severity": "P0",
+    "status": "investigating",
+    "source": "pagerduty",
+    "detected_at": "2024-01-15T14:32:15Z",
+    "affected_services": ["postgres-primary", "api-gateway", "user-service", "order-service"],
+    "raw_payload": {
+        "event_type": "incident.triggered",
+        "resource_name": "postgres-primary",
+        "severity": "critical"
+    }
+}

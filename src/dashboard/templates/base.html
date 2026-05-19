@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Incident Commander{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🔥</div>
+                <div>
+                    <h1>Incident Commander</h1>
+                    <span>v1.0.0 • MiMo AI</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="{% if active == 'dashboard' %}active{% endif %}">
+                    📊 Dashboard
+                </a>
+                <a href="/incident/1" class="{% if active == 'incident' %}active{% endif %}">
+                    🚨 Active Incidents
+                </a>
+                <a href="/analytics" class="{% if active == 'analytics' %}active{% endif %}">
+                    📈 Analytics
+                </a>
+                <a href="/agents" class="{% if active == 'agents' %}active{% endif %}">
+                    🤖 Agents
+                </a>
+                <a href="#" class="">
+                    ⚙️ Settings
+                </a>
+                <a href="#" class="">
+                    🔗 Integrations
+                </a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

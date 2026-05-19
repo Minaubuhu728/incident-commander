@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% set active = "incident" %}
+{% block title %}Incident #1024 - Incident Commander{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32px;">
+    <div>
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+            <a href="/" style="color: var(--text-muted); text-decoration: none;">← Back</a>
+            <span style="color: var(--text-muted);">/</span>
+            <span style="color: var(--text-muted);">Incident #1024</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <span class="severity severity-P0">P0</span>
+            <h2 style="font-size: 24px; font-weight: 700;">Database cluster primary node failure</h2>
+            <span class="status status-active"><span class="status-dot"></span> Investigating</span>
+        </div>
+        <p style="color: var(--text-muted); margin-top: 8px;">Detected 12 minutes ago • Source: PagerDuty • ID: INC-1024</p>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <button style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary); padding: 8px 16px; border-radius: var(--radius); cursor: pointer;">Escalate</button>
+        <button style="background: var(--accent-primary); color: #000; border: none; padding: 8px 20px; border-radius: var(--radius); font-weight: 600; cursor: pointer;">Resolve</button>
+    </div>
+</div>
+
+<!-- Agent Pipeline -->
+<div class="card" style="margin-bottom: 24px;">
+    <div class="card-title" style="margin-bottom: 24px;">Agent Pipeline Progress</div>
+    <div class="pipeline">
+        <div class="pipeline-step completed">
+            <div class="step-icon">✓</div>
+            <div style="font-weight: 600; font-size: 14px;">Detect</div>
+            <div style="color: var(--text-muted); font-size: 12px; margin-top: 4px;">850ms • 1,200 tokens</div>
+        </div>
+        <div class="pipeline-connector active"></div>
+        <div class="pipeline-step completed">
+            <div class="step-icon">✓</div>
+            <div style="font-weight: 600; font-size: 14px;">Triage</div>
+            <div style="color: var(--text-muted); font-size: 12px; margin-top: 4px;">1.2s • 1,800 tokens</div>
+        </div>
+        <div class="pipeline-connector active"></div>
+        <div class="pipeline-step active">
+            <div class="step-icon">🔬</div>
+            <div style="font-weight: 600; font-size: 14px;">Investigate</div>
+            <div style="color: var(--accent-primary); font-size: 12px; margin-top: 4px;">Running...</div>
+        </div>
+        <div class="pipeline-connector"></div>
+        <div class="pipeline-step">
+            <div class="step-icon">🔧</div>
+            <div style="font-weight: 600; font-size: 14px;">Remediate</div>
+            <div style="color: var(--text-muted); font-size: 12px; margin-top: 4px;">Pending</div>
+        </div>
+        <div class="pipeline-connector"></div>
+        <div class="pipeline-step">
+            <div class="step-icon">📝</div>
+            <div style="font-weight: 600; font-size: 14px;">PostMortem</div>
+            <div style="color: var(--text-muted); font-size: 12px; margin-top: 4px;">Pending</div>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+    <!-- Detection Result -->
+    <div class="card">
+        <div class="card-title" style="margin-bottom: 16px;">🔍 Detection Result</div>
+        <div style="background: var(--bg-primary); border-radius: var(--radius); padding: 16px; font-family: var(--font-mono); font-size: 13px;">
+            <div style="margin-bottom: 12px;">
+                <span style="color: var(--text-muted);">Severity:</span>
+                <span class="severity severity-P0" style="margin-left: 8px;">P0 Critical</span>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <span style="color: var(--text-muted);">Type:</span>
+                <span style="margin-left: 8px;">Infrastructure Outage</span>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <span style="color: var(--text-muted);">Affected Services:</span>
+                <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
+                    <span style="background: rgba(239,68,68,0.15); color: var(--danger); padding: 4px 8px; border-radius: 4px; font-size: 12px;">postgres-primary</span>
+                    <span style="background: rgba(239,68,68,0.15); color: var(--danger); padding: 4px 8px; border-radius: 4px; font-size: 12px;">api-gateway</span>
+                    <span style="background: rgba(239,68,68,0.15); color: var(--danger); padding: 4px 8px; border-radius: 4px; font-size: 12px;">user-service</span>
+                    <span style="background: rgba(239,68,68,0.15); color: var(--danger); padding: 4px 8px; border-radius: 4px; font-size: 12px;">order-service</span>
+                </div>
+            </div>
+            <div>
+                <span style="color: var(--text-muted);">Summary:</span>
+                <span style="margin-left: 8px;">Primary database node unresponsive, all dependent services failing</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Triage Result -->
+    <div class="card">
+        <div class="card-title" style="margin-bottom: 16px;">🎯 Triage Result</div>
+        <div style="background: var(--bg-primary); border-radius: var(--radius); padding: 16px; font-family: var(--font-mono); font-size: 13px;">
+            <div style="margin-bottom: 12px;">
+                <span style="color: var(--text-muted);">Root Cause:</span>
+                <span style="margin-left: 8px;">Database disk I/O saturation</span>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <span style="color: var(--text-muted);">Blast Radius:</span>
+                <span style="margin-left: 8px; color: var(--danger);">Critical — 100% of write operations</span>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <span style="color: var(--text-muted);">Affected Users:</span>
+                <span style="margin-left: 8px;">~45,000 active users</span>
+            </div>
+            <div>
+                <span style="color: var(--text-muted);">Priority Score:</span>
+                <span style="margin-left: 8px; color: var(--danger); font-weight: 600;">9/10</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Timeline -->
+<div class="card">
+    <div class="card-title" style="margin-bottom: 24px;">📋 Incident Timeline</div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-time">14:32:15</div>
+            <div class="timeline-content">
+                <strong>Alert received</strong> from PagerDuty — "Database primary node health check failed"
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">14:32:16</div>
+            <div class="timeline-content">
+                <strong>Detect Agent</strong> classified as P0 Critical — Infrastructure Outage
+                <span style="color: var(--text-muted); font-size: 12px;">(850ms, 1,200 tokens)</span>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">14:32:18</div>
+            <div class="timeline-content">
+                <strong>Triage Agent</strong> identified root cause: disk I/O saturation on primary node
+                <span style="color: var(--text-muted); font-size: 12px;">(1.2s, 1,800 tokens)</span>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-time">14:32:20</div>
+            <div class="timeline-content" style="color: var(--accent-primary);">
+                <strong>Investigate Agent</strong> — Analyzing logs and metrics...
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

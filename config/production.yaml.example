@@ -1,0 +1,41 @@
+# Incident Commander Configuration
+# Copy this file to production.yaml and fill in your values
+
+app:
+  name: "Incident Commander"
+  version: "1.0.0"
+  debug: false
+  environment: production
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  workers: 4
+
+database:
+  url: "postgresql+asyncpg://postgres:postgres@localhost:5432/incident_commander"
+  pool_size: 20
+  max_overflow: 10
+
+redis:
+  url: "redis://localhost:6379/0"
+
+mimo:
+  api_key: "your-mimo-api-key-here"
+  api_url: "https://api.mimo.xiaomi.com/v1"
+  model: "mimo-7b"
+  max_tokens: 4096
+  temperature: 0.7
+
+webhooks:
+  pagerduty_secret: ""
+  datadog_api_key: ""
+  grafana_api_key: ""
+  slack_webhook_url: ""
+
+rate_limit:
+  requests_per_minute: 60
+
+logging:
+  level: "INFO"
+  format: "json"

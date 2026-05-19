@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+{% set active = "analytics" %}
+{% block title %}Analytics - Incident Commander{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 32px;">
+    <h2 style="font-size: 24px; font-weight: 700;">Analytics</h2>
+    <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Performance metrics and trends</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">18m</div>
+        <div class="stat-label">Avg MTTR (30d)</div>
+        <div class="stat-change positive">↓ 34% from last month</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">92%</div>
+        <div class="stat-label">Auto-Resolution Rate</div>
+        <div class="stat-change positive">↑ 8% improvement</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">12,847</div>
+        <div class="stat-label">Incidents This Month</div>
+        <div class="stat-change">Across 8 teams</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">1.6B</div>
+        <div class="stat-label">Tokens Consumed</div>
+        <div class="stat-change">MiMo API</div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+    <!-- MTTR Trend Chart -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">MTTR Trend (30 days)</div>
+            <div style="display: flex; gap: 16px;">
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted);">
+                    <span style="width: 12px; height: 3px; background: var(--accent-primary);"></span>
+                    MTTR
+                </span>
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted);">
+                    <span style="width: 12px; height: 3px; background: var(--info);"></span>
+                    Target
+                </span>
+            </div>
+        </div>
+        <div style="position: relative; height: 250px;">
+            <!-- SVG Chart -->
+            <svg viewBox="0 0 600 200" style="width: 100%; height: 100%;">
+                <!-- Grid lines -->
+                <line x1="50" y1="20" x2="50" y2="180" stroke="#2d3a4f" stroke-width="1"/>
+                <line x1="50" y1="180" x2="580" y2="180" stroke="#2d3a4f" stroke-width="1"/>
+                <line x1="50" y1="140" x2="580" y2="140" stroke="#2d3a4f" stroke-width="0.5" stroke-dasharray="4"/>
+                <line x1="50" y1="100" x2="580" y2="100" stroke="#2d3a4f" stroke-width="0.5" stroke-dasharray="4"/>
+                <line x1="50" y1="60" x2="580" y2="60" stroke="#2d3a4f" stroke-width="0.5" stroke-dasharray="4"/>
+                
+                <!-- Y-axis labels -->
+                <text x="45" y="185" text-anchor="end" fill="#64748b" font-size="10">0m</text>
+                <text x="45" y="145" text-anchor="end" fill="#64748b" font-size="10">15m</text>
+                <text x="45" y="105" text-anchor="end" fill="#64748b" font-size="10">30m</text>
+                <text x="45" y="65" text-anchor="end" fill="#64748b" font-size="10">45m</text>
+                
+                <!-- Target line -->
+                <line x1="50" y1="120" x2="580" y2="120" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="6"/>
+                
+                <!-- MTTR line -->
+                <polyline points="60,100 100,95 140,110 180,105 220,90 260,85 300,95 340,100 380,80 420,75 460,70 500,65 540,60 570,55" 
+                    fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                
+                <!-- Data points -->
+                <circle cx="60" cy="100" r="4" fill="#f59e0b"/>
+                <circle cx="140" cy="110" r="4" fill="#f59e0b"/>
+                <circle cx="220" cy="90" r="4" fill="#f59e0b"/>
+                <circle cx="300" cy="95" r="4" fill="#f59e0b"/>
+                <circle cx="380" cy="80" r="4" fill="#f59e0b"/>
+                <circle cx="460" cy="70" r="4" fill="#f59e0b"/>
+                <circle cx="540" cy="60" r="4" fill="#f59e0b"/>
+                
+                <!-- X-axis labels -->
+                <text x="60" y="195" text-anchor="middle" fill="#64748b" font-size="10">Week 1</text>
+                <text x="220" y="195" text-anchor="middle" fill="#64748b" font-size="10">Week 2</text>
+                <text x="380" y="195" text-anchor="middle" fill="#64748b" font-size="10">Week 3</text>
+                <text x="540" y="195" text-anchor="middle" fill="#64748b" font-size="10">Week 4</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Resolution Rate by Severity -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Resolution Rate by Severity</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px; padding-top: 8px;">
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span class="severity severity-P0">P0 Critical</span>
+                    <span style="font-family: var(--font-mono);">78%</span>
+                </div>
+                <div style="height: 12px; background: var(--bg-primary); border-radius: 6px;">
+                    <div style="width: 78%; height: 100%; background: linear-gradient(90deg, var(--p0), #f97316); border-radius: 6px;"></div>
+                </div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span class="severity severity-P1">P1 High</span>
+                    <span style="font-family: var(--font-mono);">89%</span>
+                </div>
+                <div style="height: 12px; background: var(--bg-primary); border-radius: 6px;">
+                    <div style="width: 89%; height: 100%; background: linear-gradient(90deg, var(--p1), var(--p2)); border-radius: 6px;"></div>
+                </div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span class="severity severity-P2">P2 Medium</span>
+                    <span style="font-family: var(--font-mono);">95%</span>
+                </div>
+                <div style="height: 12px; background: var(--bg-primary); border-radius: 6px;">
+                    <div style="width: 95%; height: 100%; background: linear-gradient(90deg, var(--p2), var(--p3)); border-radius: 6px;"></div>
+                </div>
+            </div>
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span class="severity severity-P3">P3 Low</span>
+                    <span style="font-family: var(--font-mono);">99%</span>
+                </div>
+                <div style="height: 12px; background: var(--bg-primary); border-radius: 6px;">
+                    <div style="width: 99%; height: 100%; background: linear-gradient(90deg, var(--p3), var(--success)); border-radius: 6px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+    <!-- Token Usage -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Token Usage by Agent</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span style="width: 100px; font-size: 13px;">Detect</span>
+                <div style="flex: 1; height: 24px; background: var(--bg-primary); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 15%; height: 100%; background: var(--accent-primary); border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-family: var(--font-mono);">240M</div>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span style="width: 100px; font-size: 13px;">Triage</span>
+                <div style="flex: 1; height: 24px; background: var(--bg-primary); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 22%; height: 100%; background: var(--accent-secondary); border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-family: var(--font-mono);">352M</div>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span style="width: 100px; font-size: 13px;">Investigate</span>
+                <div style="flex: 1; height: 24px; background: var(--bg-primary); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 30%; height: 100%; background: var(--info); border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-family: var(--font-mono);">480M</div>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span style="width: 100px; font-size: 13px;">Remediate</span>
+                <div style="flex: 1; height: 24px; background: var(--bg-primary); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 25%; height: 100%; background: var(--success); border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-family: var(--font-mono);">400M</div>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span style="width: 100px; font-size: 13px;">PostMortem</span>
+                <div style="flex: 1; height: 24px; background: var(--bg-primary); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 8%; height: 100%; background: var(--text-muted); border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-family: var(--font-mono);">128M</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team Performance -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">Team Performance</div>
+        </div>
+        <table class="incident-table">
+            <thead>
+                <tr>
+                    <th>Team</th>
+                    <th>Incidents</th>
+                    <th>Avg MTTR</th>
+                    <th>Auto-Resolved</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Platform</td>
+                    <td style="font-family: var(--font-mono);">2,847</td>
+                    <td style="font-family: var(--font-mono); color: var(--success);">12m</td>
+                    <td style="font-family: var(--font-mono);">94%</td>
+                </tr>
+                <tr>
+                    <td>Backend</td>
+                    <td style="font-family: var(--font-mono);">3,124</td>
+                    <td style="font-family: var(--font-mono);">18m</td>
+                    <td style="font-family: var(--font-mono);">91%</td>
+                </tr>
+                <tr>
+                    <td>Frontend</td>
+                    <td style="font-family: var(--font-mono);">1,892</td>
+                    <td style="font-family: var(--font-mono);">22m</td>
+                    <td style="font-family: var(--font-mono);">88%</td>
+                </tr>
+                <tr>
+                    <td>Data</td>
+                    <td style="font-family: var(--font-mono);">2,456</td>
+                    <td style="font-family: var(--font-mono);">15m</td>
+                    <td style="font-family: var(--font-mono); color: var(--success);">95%</td>
+                </tr>
+                <tr>
+                    <td>Security</td>
+                    <td style="font-family: var(--font-mono);">1,234</td>
+                    <td style="font-family: var(--font-mono); color: var(--warning);">28m</td>
+                    <td style="font-family: var(--font-mono);">82%</td>
+                </tr>
+                <tr>
+                    <td>DevOps</td>
+                    <td style="font-family: var(--font-mono);">1,294</td>
+                    <td style="font-family: var(--font-mono);">14m</td>
+                    <td style="font-family: var(--font-mono);">93%</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

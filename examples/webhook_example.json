@@ -1,0 +1,12 @@
+{
+    "event_type": "incident.triggered",
+    "resource_name": "postgres-primary",
+    "severity": "critical",
+    "description": "Database primary node health check failed",
+    "timestamp": "2024-01-15T14:32:15Z",
+    "metadata": {
+        "region": "us-east-1",
+        "cluster": "production",
+        "node_id": "pg-primary-001"
+    }
+}

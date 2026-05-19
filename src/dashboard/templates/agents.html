@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% set active = "agents" %}
+{% block title %}Agents - Incident Commander{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 32px;">
+    <h2 style="font-size: 24px; font-weight: 700;">AI Agents</h2>
+    <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Agent configuration and performance</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Active Agents</div>
+        <div class="stat-change positive">All healthy</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">4,235</div>
+        <div class="stat-label">Calls Today</div>
+        <div class="stat-change">12 LLM calls/incident</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">9.2M</div>
+        <div class="stat-label">Tokens Today</div>
+        <div class="stat-change">MiMo 7B</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">91%</div>
+        <div class="stat-label">Avg Accuracy</div>
+        <div class="stat-change positive">↑ 3% this week</div>
+    </div>
+</div>
+
+<!-- Agent Cards -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+    <!-- Detect Agent -->
+    <div class="card" style="border-left: 3px solid var(--accent-primary);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div>
+                <div style="font-size: 20px; margin-bottom: 4px;">🔍</div>
+                <div class="card-title">Detect Agent</div>
+                <div style="color: var(--text-muted); font-size: 13px;">Stage 1 — Alert Classification</div>
+            </div>
+            <span style="background: rgba(16,185,129,0.15); color: var(--success); padding: 4px 12px; border-radius: 4px; font-size: 12px;">● Online</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px;">
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Calls Today</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">847</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Tokens</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">1,200</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Time</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">850ms</div>
+            </div>
+        </div>
+        <div style="background: var(--bg-primary); border-radius: var(--radius); padding: 12px; font-size: 12px; color: var(--text-muted);">
+            <strong>Capabilities:</strong> Severity classification (P0-P4), service extraction, incident type detection, deduplication
+        </div>
+    </div>
+
+    <!-- Triage Agent -->
+    <div class="card" style="border-left: 3px solid var(--accent-secondary);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div>
+                <div style="font-size: 20px; margin-bottom: 4px;">🎯</div>
+                <div class="card-title">Triage Agent</div>
+                <div style="color: var(--text-muted); font-size: 13px;">Stage 2 — Root Cause Analysis</div>
+            </div>
+            <span style="background: rgba(16,185,129,0.15); color: var(--success); padding: 4px 12px; border-radius: 4px; font-size: 12px;">● Online</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px;">
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Calls Today</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">847</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Tokens</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">1,800</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Time</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">1.2s</div>
+            </div>
+        </div>
+        <div style="background: var(--bg-primary); border-radius: var(--radius); padding: 12px; font-size: 12px; color: var(--text-muted);">
+            <strong>Capabilities:</strong> Root cause hypothesis, blast radius assessment, priority scoring, investigation planning
+        </div>
+    </div>
+
+    <!-- Investigate Agent -->
+    <div class="card" style="border-left: 3px solid var(--info);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div>
+                <div style="font-size: 20px; margin-bottom: 4px;">🔬</div>
+                <div class="card-title">Investigate Agent</div>
+                <div style="color: var(--text-muted); font-size: 13px;">Stage 3 — Deep Analysis</div>
+            </div>
+            <span style="background: rgba(16,185,129,0.15); color: var(--success); padding: 4px 12px; border-radius: 4px; font-size: 12px;">● Online</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px;">
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Calls Today</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">847</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Tokens</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">2,400</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Time</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">2.1s</div>
+            </div>
+        </div>
+        <div style="background: var(--bg-primary); border-radius: var(--radius); padding: 12px; font-size: 12px; color: var(--text-muted);">
+            <strong>Capabilities:</strong> Log analysis, trace correlation, metric anomaly detection, change correlation
+        </div>
+    </div>
+
+    <!-- Remediate Agent -->
+    <div class="card" style="border-left: 3px solid var(--success);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div>
+                <div style="font-size: 20px; margin-bottom: 4px;">🔧</div>
+                <div class="card-title">Remediate Agent</div>
+                <div style="color: var(--text-muted); font-size: 13px;">Stage 4 — Fix Generation</div>
+            </div>
+            <span style="background: rgba(16,185,129,0.15); color: var(--success); padding: 4px 12px; border-radius: 4px; font-size: 12px;">● Online</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px;">
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Calls Today</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">847</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Tokens</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">2,000</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Time</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">1.8s</div>
+            </div>
+        </div>
+        <div style="background: var(--bg-primary); border-radius: var(--radius); padding: 12px; font-size: 12px; color: var(--text-muted);">
+            <strong>Capabilities:</strong> Fix suggestions, runbook generation, automation candidates, rollback planning
+        </div>
+    </div>
+
+    <!-- PostMortem Agent -->
+    <div class="card" style="border-left: 3px solid var(--text-muted); grid-column: span 2;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+            <div>
+                <div style="font-size: 20px; margin-bottom: 4px;">📝</div>
+                <div class="card-title">PostMortem Agent</div>
+                <div style="color: var(--text-muted); font-size: 13px;">Stage 5 — Report Generation</div>
+            </div>
+            <span style="background: rgba(16,185,129,0.15); color: var(--success); padding: 4px 12px; border-radius: 4px; font-size: 12px;">● Online</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px;">
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Calls Today</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">847</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Tokens</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">3,200</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Avg Time</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">2.5s</div>
+            </div>
+            <div>
+                <div style="color: var(--text-muted); font-size: 11px; text-transform: uppercase;">Reports Generated</div>
+                <div style="font-family: var(--font-mono); font-size: 18px; font-weight: 600;">12,847</div>
+            </div>
+        </div>
+        <div style="background: var(--bg-primary); border-radius: var(--radius); padding: 12px; font-size: 12px; color: var(--text-muted);">
+            <strong>Capabilities:</strong> Timeline generation, executive summary, action item extraction, lessons learned, metrics calculation
+        </div>
+    </div>
+</div>
+
+<!-- Model Configuration -->
+<div class="card">
+    <div class="card-header">
+        <div class="card-title">Model Configuration</div>
+        <button style="background: var(--accent-primary); color: #000; border: none; padding: 6px 16px; border-radius: var(--radius); font-weight: 600; font-size: 13px; cursor: pointer;">Save Changes</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+        <div>
+            <label style="display: block; color: var(--text-muted); font-size: 12px; margin-bottom: 8px; text-transform: uppercase;">Model</label>
+            <select style="width: 100%; background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary); padding: 10px 12px; border-radius: var(--radius); font-family: var(--font-mono);">
+                <option selected>MiMo 7B</option>
+                <option>MiMo 13B</option>
+                <option>MiMo 70B</option>
+            </select>
+        </div>
+        <div>
+            <label style="display: block; color: var(--text-muted); font-size: 12px; margin-bottom: 8px; text-transform: uppercase;">Temperature</label>
+            <input type="number" value="0.7" step="0.1" min="0" max="2" style="width: 100%; background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary); padding: 10px 12px; border-radius: var(--radius); font-family: var(--font-mono);">
+        </div>
+        <div>
+            <label style="display: block; color: var(--text-muted); font-size: 12px; margin-bottom: 8px; text-transform: uppercase;">Max Tokens</label>
+            <input type="number" value="4096" style="width: 100%; background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary); padding: 10px 12px; border-radius: var(--radius); font-family: var(--font-mono);">
+        </div>
+    </div>
+</div>
+{% endblock %}
